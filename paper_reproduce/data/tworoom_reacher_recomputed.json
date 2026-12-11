@@ -1,0 +1,2091 @@
+{
+  "assigned": 1200,
+  "domains": {
+    "Reacher": {
+      "Clean": {
+        "affine": {
+          "n": 0,
+          "per_root": []
+        },
+        "arms": {
+          "B0": {
+            "assigned": 50,
+            "exposed": 0,
+            "hits": 34,
+            "max_peak_allocated_bytes": 174971904,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 1.6130809728056192,
+            "median_observer_and_fit_s": 0.0
+          },
+          "PAG-MPC-ActionTTA": {
+            "assigned": 50,
+            "exposed": 0,
+            "hits": 50,
+            "max_peak_allocated_bytes": 163604992,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 1.3494862639345229,
+            "median_observer_and_fit_s": 0.4930957858450711
+          },
+          "PAG-MPC-Static": {
+            "assigned": 50,
+            "exposed": 0,
+            "hits": 50,
+            "max_peak_allocated_bytes": 163350528,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 0.8642656658776104,
+            "median_observer_and_fit_s": 0.0
+          }
+        },
+        "paired": {
+          "PAG-MPC-ActionTTA vs B0": {
+            "assigned": 50,
+            "ci95_pp": [
+              9.68403740177337,
+              48.70111573651374
+            ],
+            "delta_pp": 32.0,
+            "loss": 0,
+            "loss_slots": [],
+            "mcnemar_raw_p": 3.0517578125e-05,
+            "win": 16,
+            "win_slots": [
+              8,
+              9,
+              12,
+              16,
+              20,
+              23,
+              24,
+              27,
+              33,
+              39,
+              41,
+              44,
+              46,
+              47,
+              48,
+              49
+            ]
+          },
+          "PAG-MPC-ActionTTA vs PAG-MPC-Static": {
+            "assigned": 50,
+            "ci95_pp": [
+              -8.390987800799055,
+              8.390987800799055
+            ],
+            "delta_pp": 0.0,
+            "loss": 0,
+            "loss_slots": [],
+            "mcnemar_raw_p": 1.0,
+            "win": 0,
+            "win_slots": []
+          }
+        }
+      },
+      "Unseen_Action_Rotation_45deg": {
+        "affine": {
+          "bias_l2": 0.07951037471056643,
+          "matrix_frobenius": 0.21722625868339943,
+          "n": 38,
+          "per_root": [
+            {
+              "bias_l2": 0.2997662597947129,
+              "matrix_frobenius": 0.20893107337495676,
+              "slot": 0
+            },
+            {
+              "bias_l2": 0.025245590380104026,
+              "matrix_frobenius": 0.20808655107081123,
+              "slot": 1
+            },
+            {
+              "bias_l2": 0.06529220364986944,
+              "matrix_frobenius": 0.2068018768649994,
+              "slot": 3
+            },
+            {
+              "bias_l2": 0.02144411568536146,
+              "matrix_frobenius": 0.20710538537179396,
+              "slot": 4
+            },
+            {
+              "bias_l2": 0.05874664034034361,
+              "matrix_frobenius": 0.4054004909271026,
+              "slot": 5
+            },
+            {
+              "bias_l2": 0.044386013053768575,
+              "matrix_frobenius": 0.2283710869075406,
+              "slot": 6
+            },
+            {
+              "bias_l2": 0.05261371681429345,
+              "matrix_frobenius": 0.20769266595248936,
+              "slot": 7
+            },
+            {
+              "bias_l2": 0.025065144978757607,
+              "matrix_frobenius": 0.25298696023825923,
+              "slot": 8
+            },
+            {
+              "bias_l2": 0.1913764875764872,
+              "matrix_frobenius": 0.20954054809958336,
+              "slot": 9
+            },
+            {
+              "bias_l2": 0.23530851812110765,
+              "matrix_frobenius": 0.9990624795402442,
+              "slot": 10
+            },
+            {
+              "bias_l2": 0.14424327185024008,
+              "matrix_frobenius": 0.20688598012229792,
+              "slot": 12
+            },
+            {
+              "bias_l2": 0.2674757758282928,
+              "matrix_frobenius": 1.3348351128298404,
+              "slot": 14
+            },
+            {
+              "bias_l2": 0.47109519388231774,
+              "matrix_frobenius": 0.6226308605614586,
+              "slot": 16
+            },
+            {
+              "bias_l2": 0.02846797720049816,
+              "matrix_frobenius": 0.2087921340645166,
+              "slot": 17
+            },
+            {
+              "bias_l2": 0.10324450808891016,
+              "matrix_frobenius": 0.2023644326643702,
+              "slot": 18
+            },
+            {
+              "bias_l2": 0.01946968948130668,
+              "matrix_frobenius": 0.21347644246041172,
+              "slot": 19
+            },
+            {
+              "bias_l2": 0.07859429871219252,
+              "matrix_frobenius": 1.0638392632330922,
+              "slot": 20
+            },
+            {
+              "bias_l2": 0.022504278398475196,
+              "matrix_frobenius": 0.20918599728318882,
+              "slot": 24
+            },
+            {
+              "bias_l2": 0.06713543639981992,
+              "matrix_frobenius": 0.20847246439864459,
+              "slot": 25
+            },
+            {
+              "bias_l2": 0.03068926858652859,
+              "matrix_frobenius": 0.20802668177282901,
+              "slot": 26
+            },
+            {
+              "bias_l2": 0.29499952547757996,
+              "matrix_frobenius": 1.118606062542817,
+              "slot": 27
+            },
+            {
+              "bias_l2": 0.09050046919316758,
+              "matrix_frobenius": 0.8866017324787379,
+              "slot": 30
+            },
+            {
+              "bias_l2": 0.005940386566542274,
+              "matrix_frobenius": 0.2082720822934708,
+              "slot": 31
+            },
+            {
+              "bias_l2": 0.17323002373761323,
+              "matrix_frobenius": 0.6332780975775545,
+              "slot": 32
+            },
+            {
+              "bias_l2": 0.2590918127679045,
+              "matrix_frobenius": 0.31137598957034396,
+              "slot": 33
+            },
+            {
+              "bias_l2": 0.1042939084403827,
+              "matrix_frobenius": 0.2728286889092039,
+              "slot": 35
+            },
+            {
+              "bias_l2": 0.12507914221752467,
+              "matrix_frobenius": 0.9011231936668407,
+              "slot": 36
+            },
+            {
+              "bias_l2": 0.020605531628375213,
+              "matrix_frobenius": 0.2098365622839986,
+              "slot": 37
+            },
+            {
+              "bias_l2": 0.09422514639664861,
+              "matrix_frobenius": 0.20624208945138106,
+              "slot": 39
+            },
+            {
+              "bias_l2": 0.0783656502074454,
+              "matrix_frobenius": 0.5504758305300813,
+              "slot": 40
+            },
+            {
+              "bias_l2": 0.19433169860509364,
+              "matrix_frobenius": 0.2206828837818956,
+              "slot": 41
+            },
+            {
+              "bias_l2": 0.006399585917586757,
+              "matrix_frobenius": 0.20943975762119493,
+              "slot": 42
+            },
+            {
+              "bias_l2": 0.08042645070894033,
+              "matrix_frobenius": 0.22359874639330404,
+              "slot": 44
+            },
+            {
+              "bias_l2": 0.017178395392483496,
+              "matrix_frobenius": 0.21376963358490325,
+              "slot": 45
+            },
+            {
+              "bias_l2": 0.10582974820013143,
+              "matrix_frobenius": 0.6497483582614616,
+              "slot": 46
+            },
+            {
+              "bias_l2": 0.02157214605196148,
+              "matrix_frobenius": 0.20877299907068186,
+              "slot": 47
+            },
+            {
+              "bias_l2": 0.10772931718031484,
+              "matrix_frobenius": 0.6116563492872201,
+              "slot": 48
+            },
+            {
+              "bias_l2": 0.21293188416988393,
+              "matrix_frobenius": 0.9516864928493861,
+              "slot": 49
+            }
+          ]
+        },
+        "arms": {
+          "B0": {
+            "assigned": 50,
+            "exposed": 49,
+            "hits": 6,
+            "max_peak_allocated_bytes": 174984192,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 1.6249612774699926,
+            "median_observer_and_fit_s": 0.0
+          },
+          "PAG-MPC-ActionTTA": {
+            "assigned": 50,
+            "exposed": 46,
+            "hits": 35,
+            "max_peak_allocated_bytes": 163615744,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 5.136868847999722,
+            "median_observer_and_fit_s": 2.878495417535305
+          },
+          "PAG-MPC-Static": {
+            "assigned": 50,
+            "exposed": 46,
+            "hits": 28,
+            "max_peak_allocated_bytes": 163362816,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 2.7985644158907235,
+            "median_observer_and_fit_s": 0.0
+          }
+        },
+        "paired": {
+          "PAG-MPC-ActionTTA vs B0": {
+            "assigned": 50,
+            "ci95_pp": [
+              32.87496381473618,
+              73.50491017849032
+            ],
+            "delta_pp": 58.0,
+            "loss": 0,
+            "loss_slots": [],
+            "mcnemar_raw_p": 3.725290298461914e-09,
+            "win": 29,
+            "win_slots": [
+              1,
+              4,
+              5,
+              10,
+              13,
+              14,
+              16,
+              19,
+              20,
+              21,
+              22,
+              23,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              34,
+              36,
+              38,
+              41,
+              43,
+              44,
+              46,
+              47,
+              48,
+              49
+            ]
+          },
+          "PAG-MPC-ActionTTA vs PAG-MPC-Static": {
+            "assigned": 50,
+            "ci95_pp": [
+              -10.549959544316156,
+              36.1416292598454
+            ],
+            "delta_pp": 14.0,
+            "loss": 4,
+            "loss_slots": [
+              8,
+              12,
+              35,
+              42
+            ],
+            "mcnemar_raw_p": 0.11846923828125,
+            "win": 11,
+            "win_slots": [
+              4,
+              10,
+              14,
+              16,
+              19,
+              24,
+              26,
+              41,
+              44,
+              48,
+              49
+            ]
+          }
+        }
+      },
+      "Unseen_Gain_Drift": {
+        "affine": {
+          "bias_l2": 0.12041073731390392,
+          "matrix_frobenius": 0.677167440385289,
+          "n": 34,
+          "per_root": [
+            {
+              "bias_l2": 0.06926152651963062,
+              "matrix_frobenius": 0.28694047004245116,
+              "slot": 1
+            },
+            {
+              "bias_l2": 0.3671781381483815,
+              "matrix_frobenius": 0.6680412288367693,
+              "slot": 3
+            },
+            {
+              "bias_l2": 0.0802005604858215,
+              "matrix_frobenius": 0.6852190444120518,
+              "slot": 4
+            },
+            {
+              "bias_l2": 0.12549251002947825,
+              "matrix_frobenius": 0.6242588343670484,
+              "slot": 5
+            },
+            {
+              "bias_l2": 0.04791034931225457,
+              "matrix_frobenius": 0.16123975798717427,
+              "slot": 6
+            },
+            {
+              "bias_l2": 0.10278505335550964,
+              "matrix_frobenius": 0.6442707395144249,
+              "slot": 8
+            },
+            {
+              "bias_l2": 0.160400237256608,
+              "matrix_frobenius": 0.18157229089073246,
+              "slot": 9
+            },
+            {
+              "bias_l2": 0.047082917625692805,
+              "matrix_frobenius": 0.3455770353484713,
+              "slot": 10
+            },
+            {
+              "bias_l2": 0.4573585157091783,
+              "matrix_frobenius": 0.7723367296796542,
+              "slot": 12
+            },
+            {
+              "bias_l2": 0.10422712365275129,
+              "matrix_frobenius": 0.4030465125732023,
+              "slot": 16
+            },
+            {
+              "bias_l2": 0.11451699321720978,
+              "matrix_frobenius": 0.7826569595363083,
+              "slot": 17
+            },
+            {
+              "bias_l2": 0.17589503705601514,
+              "matrix_frobenius": 0.6625467605593769,
+              "slot": 18
+            },
+            {
+              "bias_l2": 0.07520939745565883,
+              "matrix_frobenius": 0.5115989409778877,
+              "slot": 20
+            },
+            {
+              "bias_l2": 0.09981895806930854,
+              "matrix_frobenius": 0.6642645064564218,
+              "slot": 21
+            },
+            {
+              "bias_l2": 0.04310231337144517,
+              "matrix_frobenius": 0.8667805225003316,
+              "slot": 24
+            },
+            {
+              "bias_l2": 0.33143887970281344,
+              "matrix_frobenius": 0.4384886106325514,
+              "slot": 25
+            },
+            {
+              "bias_l2": 0.08048991618117027,
+              "matrix_frobenius": 0.19767460173345505,
+              "slot": 26
+            },
+            {
+              "bias_l2": 0.26876761931725507,
+              "matrix_frobenius": 0.5840424054886663,
+              "slot": 27
+            },
+            {
+              "bias_l2": 0.45189120780568826,
+              "matrix_frobenius": 0.7403262106769596,
+              "slot": 28
+            },
+            {
+              "bias_l2": 0.20466305413590152,
+              "matrix_frobenius": 0.669115836358526,
+              "slot": 30
+            },
+            {
+              "bias_l2": 0.09081126267132518,
+              "matrix_frobenius": 0.9775633318658811,
+              "slot": 31
+            },
+            {
+              "bias_l2": 0.09754325138229254,
+              "matrix_frobenius": 0.3670845330242396,
+              "slot": 32
+            },
+            {
+              "bias_l2": 0.05879502176983884,
+              "matrix_frobenius": 0.6973426214686225,
+              "slot": 35
+            },
+            {
+              "bias_l2": 0.1363569277151438,
+              "matrix_frobenius": 0.9115890822186078,
+              "slot": 37
+            },
+            {
+              "bias_l2": 0.11532896459832957,
+              "matrix_frobenius": 0.7214142339656691,
+              "slot": 39
+            },
+            {
+              "bias_l2": 0.07335154840307044,
+              "matrix_frobenius": 0.607821169245535,
+              "slot": 40
+            },
+            {
+              "bias_l2": 0.3144138149809884,
+              "matrix_frobenius": 0.7521853603146834,
+              "slot": 41
+            },
+            {
+              "bias_l2": 0.1584198208666558,
+              "matrix_frobenius": 0.8538768994806352,
+              "slot": 42
+            },
+            {
+              "bias_l2": 0.26124603093895465,
+              "matrix_frobenius": 0.9275703496287322,
+              "slot": 44
+            },
+            {
+              "bias_l2": 0.18733916826163968,
+              "matrix_frobenius": 0.8198197842380692,
+              "slot": 45
+            },
+            {
+              "bias_l2": 0.07384916670495413,
+              "matrix_frobenius": 0.8974927452702945,
+              "slot": 46
+            },
+            {
+              "bias_l2": 0.2522058778346763,
+              "matrix_frobenius": 1.129924455605538,
+              "slot": 47
+            },
+            {
+              "bias_l2": 0.2418299795794384,
+              "matrix_frobenius": 0.9460024149829738,
+              "slot": 48
+            },
+            {
+              "bias_l2": 0.20956290478686224,
+              "matrix_frobenius": 0.7355398604846445,
+              "slot": 49
+            }
+          ]
+        },
+        "arms": {
+          "B0": {
+            "assigned": 50,
+            "exposed": 49,
+            "hits": 6,
+            "max_peak_allocated_bytes": 175008768,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 1.6218717196024954,
+            "median_observer_and_fit_s": 0.0
+          },
+          "PAG-MPC-ActionTTA": {
+            "assigned": 50,
+            "exposed": 46,
+            "hits": 50,
+            "max_peak_allocated_bytes": 163606528,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 1.3980816272087395,
+            "median_observer_and_fit_s": 0.5227846172638237
+          },
+          "PAG-MPC-Static": {
+            "assigned": 50,
+            "exposed": 46,
+            "hits": 24,
+            "max_peak_allocated_bytes": 163387392,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 2.788527175784111,
+            "median_observer_and_fit_s": 0.0
+          }
+        },
+        "paired": {
+          "PAG-MPC-ActionTTA vs B0": {
+            "assigned": 50,
+            "ci95_pp": [
+              65.45976119935027,
+              96.12389966488027
+            ],
+            "delta_pp": 88.0,
+            "loss": 0,
+            "loss_slots": [],
+            "mcnemar_raw_p": 1.1368683772161603e-13,
+            "win": 44,
+            "win_slots": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              12,
+              13,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              31,
+              32,
+              33,
+              34,
+              35,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49
+            ]
+          },
+          "PAG-MPC-ActionTTA vs PAG-MPC-Static": {
+            "assigned": 50,
+            "ci95_pp": [
+              27.15591706240219,
+              68.14605764951511
+            ],
+            "delta_pp": 52.0,
+            "loss": 0,
+            "loss_slots": [],
+            "mcnemar_raw_p": 2.9802322387695312e-08,
+            "win": 26,
+            "win_slots": [
+              1,
+              3,
+              4,
+              6,
+              10,
+              12,
+              16,
+              18,
+              20,
+              21,
+              24,
+              25,
+              26,
+              27,
+              28,
+              30,
+              31,
+              32,
+              40,
+              41,
+              42,
+              44,
+              45,
+              46,
+              47,
+              49
+            ]
+          }
+        }
+      },
+      "Unseen_Visual_Plus_Dyn": {
+        "affine": {
+          "bias_l2": 0.14428729005356217,
+          "matrix_frobenius": 0.6604720612184646,
+          "n": 34,
+          "per_root": [
+            {
+              "bias_l2": 0.06364929025464135,
+              "matrix_frobenius": 0.21236784926618713,
+              "slot": 1
+            },
+            {
+              "bias_l2": 0.35359051375963335,
+              "matrix_frobenius": 0.6971765204848854,
+              "slot": 3
+            },
+            {
+              "bias_l2": 0.20640890110447607,
+              "matrix_frobenius": 0.7128876285069186,
+              "slot": 4
+            },
+            {
+              "bias_l2": 0.13176183121732626,
+              "matrix_frobenius": 0.618160964247012,
+              "slot": 5
+            },
+            {
+              "bias_l2": 0.16616375680353132,
+              "matrix_frobenius": 0.4825551779186701,
+              "slot": 6
+            },
+            {
+              "bias_l2": 0.40329793402938025,
+              "matrix_frobenius": 0.2996297731492749,
+              "slot": 8
+            },
+            {
+              "bias_l2": 0.16589130183328832,
+              "matrix_frobenius": 0.28996616331934266,
+              "slot": 9
+            },
+            {
+              "bias_l2": 0.10447429359553552,
+              "matrix_frobenius": 0.7775166476157613,
+              "slot": 10
+            },
+            {
+              "bias_l2": 0.16553009815382985,
+              "matrix_frobenius": 0.9132993811672159,
+              "slot": 12
+            },
+            {
+              "bias_l2": 0.12084864587459103,
+              "matrix_frobenius": 0.4572665465398016,
+              "slot": 16
+            },
+            {
+              "bias_l2": 0.03785376271549732,
+              "matrix_frobenius": 0.613639739754425,
+              "slot": 17
+            },
+            {
+              "bias_l2": 0.4753014850501087,
+              "matrix_frobenius": 0.6430958000324413,
+              "slot": 18
+            },
+            {
+              "bias_l2": 0.06440016475439794,
+              "matrix_frobenius": 0.42536291366934387,
+              "slot": 20
+            },
+            {
+              "bias_l2": 0.09825782801722827,
+              "matrix_frobenius": 0.66688231824213,
+              "slot": 21
+            },
+            {
+              "bias_l2": 0.15655069104505503,
+              "matrix_frobenius": 0.7898440282661843,
+              "slot": 24
+            },
+            {
+              "bias_l2": 0.3276815779476013,
+              "matrix_frobenius": 0.4257380997545971,
+              "slot": 25
+            },
+            {
+              "bias_l2": 0.04586278659714921,
+              "matrix_frobenius": 0.33705510990841125,
+              "slot": 26
+            },
+            {
+              "bias_l2": 0.2711106835385216,
+              "matrix_frobenius": 0.5897331277593615,
+              "slot": 27
+            },
+            {
+              "bias_l2": 0.4475609722829438,
+              "matrix_frobenius": 0.7373396817818576,
+              "slot": 28
+            },
+            {
+              "bias_l2": 0.17352348991058092,
+              "matrix_frobenius": 0.6559250929897337,
+              "slot": 30
+            },
+            {
+              "bias_l2": 0.08578601777565752,
+              "matrix_frobenius": 0.9550210499290277,
+              "slot": 31
+            },
+            {
+              "bias_l2": 0.12740302204305076,
+              "matrix_frobenius": 0.6266779915601639,
+              "slot": 32
+            },
+            {
+              "bias_l2": 0.05610120106534685,
+              "matrix_frobenius": 0.6957411390088808,
+              "slot": 35
+            },
+            {
+              "bias_l2": 0.13202388906206933,
+              "matrix_frobenius": 0.9051922654461436,
+              "slot": 37
+            },
+            {
+              "bias_l2": 0.11891985267457679,
+              "matrix_frobenius": 0.7228950753870035,
+              "slot": 39
+            },
+            {
+              "bias_l2": 0.01941235627654234,
+              "matrix_frobenius": 0.17122888262441618,
+              "slot": 40
+            },
+            {
+              "bias_l2": 0.259497289075531,
+              "matrix_frobenius": 0.910769582635824,
+              "slot": 41
+            },
+            {
+              "bias_l2": 0.00856929456548218,
+              "matrix_frobenius": 0.3233610120887316,
+              "slot": 42
+            },
+            {
+              "bias_l2": 0.24709519167764107,
+              "matrix_frobenius": 0.7931264645087017,
+              "slot": 44
+            },
+            {
+              "bias_l2": 0.22458271448661185,
+              "matrix_frobenius": 0.804359397617345,
+              "slot": 45
+            },
+            {
+              "bias_l2": 0.07917351569803889,
+              "matrix_frobenius": 0.6650190294471955,
+              "slot": 46
+            },
+            {
+              "bias_l2": 0.16386207710936088,
+              "matrix_frobenius": 1.0805250991526107,
+              "slot": 47
+            },
+            {
+              "bias_l2": 0.23708420985263529,
+              "matrix_frobenius": 0.9408888102793068,
+              "slot": 48
+            },
+            {
+              "bias_l2": 0.12178400599777686,
+              "matrix_frobenius": 0.4720701598147545,
+              "slot": 49
+            }
+          ]
+        },
+        "arms": {
+          "B0": {
+            "assigned": 50,
+            "exposed": 49,
+            "hits": 5,
+            "max_peak_allocated_bytes": 174996480,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 1.6196523192338645,
+            "median_observer_and_fit_s": 0.0
+          },
+          "PAG-MPC-ActionTTA": {
+            "assigned": 50,
+            "exposed": 46,
+            "hits": 50,
+            "max_peak_allocated_bytes": 163606528,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 1.4153563645668328,
+            "median_observer_and_fit_s": 0.5302838878706098
+          },
+          "PAG-MPC-Static": {
+            "assigned": 50,
+            "exposed": 46,
+            "hits": 24,
+            "max_peak_allocated_bytes": 163362816,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 2.8983463989570737,
+            "median_observer_and_fit_s": 0.0
+          }
+        },
+        "paired": {
+          "PAG-MPC-ActionTTA vs B0": {
+            "assigned": 50,
+            "ci95_pp": [
+              68.0055318653243,
+              97.21791794465312
+            ],
+            "delta_pp": 90.0,
+            "loss": 0,
+            "loss_slots": [],
+            "mcnemar_raw_p": 5.684341886080802e-14,
+            "win": 45,
+            "win_slots": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              12,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49
+            ]
+          },
+          "PAG-MPC-ActionTTA vs PAG-MPC-Static": {
+            "assigned": 50,
+            "ci95_pp": [
+              27.15591706240219,
+              68.14605764951511
+            ],
+            "delta_pp": 52.0,
+            "loss": 0,
+            "loss_slots": [],
+            "mcnemar_raw_p": 2.9802322387695312e-08,
+            "win": 26,
+            "win_slots": [
+              1,
+              3,
+              4,
+              6,
+              10,
+              12,
+              16,
+              18,
+              20,
+              21,
+              24,
+              25,
+              26,
+              27,
+              28,
+              30,
+              31,
+              32,
+              40,
+              41,
+              42,
+              44,
+              45,
+              46,
+              47,
+              49
+            ]
+          }
+        }
+      }
+    },
+    "TwoRoom": {
+      "Clean": {
+        "affine": {
+          "n": 0,
+          "per_root": []
+        },
+        "arms": {
+          "B0": {
+            "assigned": 50,
+            "exposed": 0,
+            "hits": 39,
+            "max_peak_allocated_bytes": 175279104,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 0.8069502939470112,
+            "median_observer_and_fit_s": 0.0
+          },
+          "PAG-MPC-ActionTTA": {
+            "assigned": 50,
+            "exposed": 0,
+            "hits": 49,
+            "max_peak_allocated_bytes": 163888640,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 1.4267167784273624,
+            "median_observer_and_fit_s": 0.5068092839792371
+          },
+          "PAG-MPC-Static": {
+            "assigned": 50,
+            "exposed": 0,
+            "hits": 49,
+            "max_peak_allocated_bytes": 163634176,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 0.9142485861666501,
+            "median_observer_and_fit_s": 0.0
+          }
+        },
+        "paired": {
+          "PAG-MPC-ActionTTA vs B0": {
+            "assigned": 50,
+            "ci95_pp": [
+              0.6068461867749564,
+              35.68081172982409
+            ],
+            "delta_pp": 20.0,
+            "loss": 0,
+            "loss_slots": [],
+            "mcnemar_raw_p": 0.001953125,
+            "win": 10,
+            "win_slots": [
+              6,
+              7,
+              15,
+              18,
+              19,
+              21,
+              25,
+              30,
+              35,
+              46
+            ]
+          },
+          "PAG-MPC-ActionTTA vs PAG-MPC-Static": {
+            "assigned": 50,
+            "ci95_pp": [
+              -12.071133874373018,
+              12.07113387437302
+            ],
+            "delta_pp": 0.0,
+            "loss": 1,
+            "loss_slots": [
+              1
+            ],
+            "mcnemar_raw_p": 1.0,
+            "win": 1,
+            "win_slots": [
+              4
+            ]
+          }
+        }
+      },
+      "Unseen_Action_Rotation_45deg": {
+        "affine": {
+          "bias_l2": 0.11998751041896669,
+          "matrix_frobenius": 0.8286964829243474,
+          "n": 48,
+          "per_root": [
+            {
+              "bias_l2": 0.11515203931604184,
+              "matrix_frobenius": 0.5546460930332556,
+              "slot": 0
+            },
+            {
+              "bias_l2": 0.036503000748945094,
+              "matrix_frobenius": 0.20684063942332773,
+              "slot": 1
+            },
+            {
+              "bias_l2": 0.07663600863816084,
+              "matrix_frobenius": 0.20775029277979076,
+              "slot": 2
+            },
+            {
+              "bias_l2": 0.08262240911013864,
+              "matrix_frobenius": 0.27390236758315717,
+              "slot": 3
+            },
+            {
+              "bias_l2": 0.26573241146156346,
+              "matrix_frobenius": 1.013287366361701,
+              "slot": 4
+            },
+            {
+              "bias_l2": 0.04412625925658723,
+              "matrix_frobenius": 1.0863904310417403,
+              "slot": 5
+            },
+            {
+              "bias_l2": 0.0641195397069592,
+              "matrix_frobenius": 0.4599290134276915,
+              "slot": 6
+            },
+            {
+              "bias_l2": 0.26267125542040404,
+              "matrix_frobenius": 1.000618505777286,
+              "slot": 7
+            },
+            {
+              "bias_l2": 0.11092339927197715,
+              "matrix_frobenius": 0.253257017461598,
+              "slot": 8
+            },
+            {
+              "bias_l2": 0.05080461009048597,
+              "matrix_frobenius": 1.0063238712826854,
+              "slot": 9
+            },
+            {
+              "bias_l2": 0.053509969109491004,
+              "matrix_frobenius": 0.3986581935363657,
+              "slot": 10
+            },
+            {
+              "bias_l2": 0.2899246491926346,
+              "matrix_frobenius": 1.276387534126869,
+              "slot": 11
+            },
+            {
+              "bias_l2": 0.27503556774747595,
+              "matrix_frobenius": 0.9550485447753471,
+              "slot": 12
+            },
+            {
+              "bias_l2": 0.03686201411283419,
+              "matrix_frobenius": 0.760543269025297,
+              "slot": 13
+            },
+            {
+              "bias_l2": 0.45069817670377954,
+              "matrix_frobenius": 1.217319739812619,
+              "slot": 14
+            },
+            {
+              "bias_l2": 0.1914427107740055,
+              "matrix_frobenius": 0.9329337930944245,
+              "slot": 15
+            },
+            {
+              "bias_l2": 0.09755306546985848,
+              "matrix_frobenius": 0.7533165957372288,
+              "slot": 16
+            },
+            {
+              "bias_l2": 0.06659124181268135,
+              "matrix_frobenius": 0.29049901702929376,
+              "slot": 17
+            },
+            {
+              "bias_l2": 0.022087947036484406,
+              "matrix_frobenius": 1.6206508618962603,
+              "slot": 18
+            },
+            {
+              "bias_l2": 0.12044984664111708,
+              "matrix_frobenius": 0.2157064003317179,
+              "slot": 19
+            },
+            {
+              "bias_l2": 0.2166054664280033,
+              "matrix_frobenius": 1.247609898945078,
+              "slot": 20
+            },
+            {
+              "bias_l2": 0.022070254103727774,
+              "matrix_frobenius": 1.0124473513162116,
+              "slot": 21
+            },
+            {
+              "bias_l2": 0.1361403210109123,
+              "matrix_frobenius": 0.778364954635899,
+              "slot": 22
+            },
+            {
+              "bias_l2": 0.5000000084980528,
+              "matrix_frobenius": 0.8100874829450007,
+              "slot": 23
+            },
+            {
+              "bias_l2": 0.05684882315084366,
+              "matrix_frobenius": 0.8627206608822251,
+              "slot": 24
+            },
+            {
+              "bias_l2": 0.1469730591010816,
+              "matrix_frobenius": 0.35584272796609184,
+              "slot": 25
+            },
+            {
+              "bias_l2": 0.4158565919070311,
+              "matrix_frobenius": 0.8473054829036941,
+              "slot": 26
+            },
+            {
+              "bias_l2": 0.1790929117442845,
+              "matrix_frobenius": 1.0800070665967183,
+              "slot": 27
+            },
+            {
+              "bias_l2": 0.17375448696072104,
+              "matrix_frobenius": 1.2862172524690452,
+              "slot": 28
+            },
+            {
+              "bias_l2": 0.39894112995250747,
+              "matrix_frobenius": 1.1332563185705933,
+              "slot": 29
+            },
+            {
+              "bias_l2": 0.1273759734363749,
+              "matrix_frobenius": 0.22038213567305778,
+              "slot": 30
+            },
+            {
+              "bias_l2": 0.08505431982346445,
+              "matrix_frobenius": 0.662204715381344,
+              "slot": 31
+            },
+            {
+              "bias_l2": 0.35241907645486814,
+              "matrix_frobenius": 1.0965650396827262,
+              "slot": 32
+            },
+            {
+              "bias_l2": 0.0673793263422117,
+              "matrix_frobenius": 0.21228567115016686,
+              "slot": 33
+            },
+            {
+              "bias_l2": 0.055239053080667795,
+              "matrix_frobenius": 0.7139866470603884,
+              "slot": 34
+            },
+            {
+              "bias_l2": 0.11952517419681631,
+              "matrix_frobenius": 1.1721043453823707,
+              "slot": 35
+            },
+            {
+              "bias_l2": 0.03816933687650214,
+              "matrix_frobenius": 0.27740935872958217,
+              "slot": 36
+            },
+            {
+              "bias_l2": 0.1429859293962043,
+              "matrix_frobenius": 1.171880425687473,
+              "slot": 37
+            },
+            {
+              "bias_l2": 0.2226805295831146,
+              "matrix_frobenius": 1.6234213837159654,
+              "slot": 38
+            },
+            {
+              "bias_l2": 0.15927747135308543,
+              "matrix_frobenius": 1.428384348589547,
+              "slot": 40
+            },
+            {
+              "bias_l2": 0.23999142293446274,
+              "matrix_frobenius": 1.0998822345488,
+              "slot": 41
+            },
+            {
+              "bias_l2": 0.06580890607590935,
+              "matrix_frobenius": 0.6270318821659537,
+              "slot": 43
+            },
+            {
+              "bias_l2": 0.34728257574135746,
+              "matrix_frobenius": 1.0889003520960496,
+              "slot": 44
+            },
+            {
+              "bias_l2": 0.2522111046904956,
+              "matrix_frobenius": 0.6137339911355394,
+              "slot": 45
+            },
+            {
+              "bias_l2": 0.1004240780373972,
+              "matrix_frobenius": 0.5668160272615158,
+              "slot": 46
+            },
+            {
+              "bias_l2": 0.23386706036093693,
+              "matrix_frobenius": 0.8925703205985972,
+              "slot": 47
+            },
+            {
+              "bias_l2": 0.033994450888709046,
+              "matrix_frobenius": 0.7338708267849426,
+              "slot": 48
+            },
+            {
+              "bias_l2": 0.09795904749912183,
+              "matrix_frobenius": 0.29323130707693795,
+              "slot": 49
+            }
+          ]
+        },
+        "arms": {
+          "B0": {
+            "assigned": 50,
+            "exposed": 50,
+            "hits": 17,
+            "max_peak_allocated_bytes": 175979520,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 1.6020686868578196,
+            "median_observer_and_fit_s": 0.0
+          },
+          "PAG-MPC-ActionTTA": {
+            "assigned": 50,
+            "exposed": 50,
+            "hits": 45,
+            "max_peak_allocated_bytes": 164589056,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 2.544675650075078,
+            "median_observer_and_fit_s": 1.1684705265797675
+          },
+          "PAG-MPC-Static": {
+            "assigned": 50,
+            "exposed": 50,
+            "hits": 42,
+            "max_peak_allocated_bytes": 164359168,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 1.7605105792172253,
+            "median_observer_and_fit_s": 0.0
+          }
+        },
+        "paired": {
+          "PAG-MPC-ActionTTA vs B0": {
+            "assigned": 50,
+            "ci95_pp": [
+              29.169663340998376,
+              73.47975577832648
+            ],
+            "delta_pp": 56.0,
+            "loss": 1,
+            "loss_slots": [
+              36
+            ],
+            "mcnemar_raw_p": 5.774199962615967e-08,
+            "win": 29,
+            "win_slots": [
+              0,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              13,
+              15,
+              16,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              26,
+              27,
+              29,
+              30,
+              34,
+              35,
+              40,
+              41,
+              43,
+              45,
+              49
+            ]
+          },
+          "PAG-MPC-ActionTTA vs PAG-MPC-Static": {
+            "assigned": 50,
+            "ci95_pp": [
+              -14.329900012233331,
+              25.186219284199506
+            ],
+            "delta_pp": 6.0,
+            "loss": 3,
+            "loss_slots": [
+              1,
+              12,
+              46
+            ],
+            "mcnemar_raw_p": 0.5078125,
+            "win": 6,
+            "win_slots": [
+              7,
+              8,
+              16,
+              19,
+              33,
+              44
+            ]
+          }
+        }
+      },
+      "Unseen_Gain_Drift": {
+        "affine": {
+          "bias_l2": 0.11888730410477906,
+          "matrix_frobenius": 0.5445370393933816,
+          "n": 46,
+          "per_root": [
+            {
+              "bias_l2": 0.12047854645623417,
+              "matrix_frobenius": 0.7810141189393343,
+              "slot": 0
+            },
+            {
+              "bias_l2": 0.02755053041840684,
+              "matrix_frobenius": 0.08498377741181126,
+              "slot": 1
+            },
+            {
+              "bias_l2": 0.2748860705912693,
+              "matrix_frobenius": 0.35135801806158934,
+              "slot": 2
+            },
+            {
+              "bias_l2": 0.0867479278465841,
+              "matrix_frobenius": 0.5546305675046211,
+              "slot": 3
+            },
+            {
+              "bias_l2": 0.252037572462129,
+              "matrix_frobenius": 0.8571346754065009,
+              "slot": 4
+            },
+            {
+              "bias_l2": 0.05800297115388107,
+              "matrix_frobenius": 0.6481347914339345,
+              "slot": 5
+            },
+            {
+              "bias_l2": 0.01681492453064111,
+              "matrix_frobenius": 0.12302792499093959,
+              "slot": 6
+            },
+            {
+              "bias_l2": 0.01357920949763552,
+              "matrix_frobenius": 0.1988105843868509,
+              "slot": 7
+            },
+            {
+              "bias_l2": 0.038105497253448056,
+              "matrix_frobenius": 0.6948655138978048,
+              "slot": 8
+            },
+            {
+              "bias_l2": 0.03024328404205325,
+              "matrix_frobenius": 0.48031761156750186,
+              "slot": 9
+            },
+            {
+              "bias_l2": 0.019242842565588204,
+              "matrix_frobenius": 0.057820375276807875,
+              "slot": 10
+            },
+            {
+              "bias_l2": 0.03792948492591069,
+              "matrix_frobenius": 0.13463495706044973,
+              "slot": 12
+            },
+            {
+              "bias_l2": 0.027048041336495517,
+              "matrix_frobenius": 0.1966910607098254,
+              "slot": 13
+            },
+            {
+              "bias_l2": 0.19919693841708327,
+              "matrix_frobenius": 0.6728431801809083,
+              "slot": 14
+            },
+            {
+              "bias_l2": 0.09421961113109793,
+              "matrix_frobenius": 0.7767047277256887,
+              "slot": 15
+            },
+            {
+              "bias_l2": 0.14764648749109383,
+              "matrix_frobenius": 0.5890023963787184,
+              "slot": 16
+            },
+            {
+              "bias_l2": 0.0233033041218526,
+              "matrix_frobenius": 0.426983100859317,
+              "slot": 17
+            },
+            {
+              "bias_l2": 0.00692416543416137,
+              "matrix_frobenius": 0.28174221643814634,
+              "slot": 18
+            },
+            {
+              "bias_l2": 0.09305709429086634,
+              "matrix_frobenius": 0.13317419060602548,
+              "slot": 19
+            },
+            {
+              "bias_l2": 0.18960515782643372,
+              "matrix_frobenius": 0.5182537732112572,
+              "slot": 20
+            },
+            {
+              "bias_l2": 0.09402755570072084,
+              "matrix_frobenius": 0.7717579023694905,
+              "slot": 22
+            },
+            {
+              "bias_l2": 0.5126691327773203,
+              "matrix_frobenius": 1.1821425144310926,
+              "slot": 23
+            },
+            {
+              "bias_l2": 0.13255990858723546,
+              "matrix_frobenius": 0.5344435112821421,
+              "slot": 24
+            },
+            {
+              "bias_l2": 0.1911425173287669,
+              "matrix_frobenius": 0.5585120117605128,
+              "slot": 25
+            },
+            {
+              "bias_l2": 0.23944077690679222,
+              "matrix_frobenius": 0.5558786653463499,
+              "slot": 26
+            },
+            {
+              "bias_l2": 0.14920330268524634,
+              "matrix_frobenius": 0.5883101794482243,
+              "slot": 27
+            },
+            {
+              "bias_l2": 0.16730191510798467,
+              "matrix_frobenius": 0.6212109273734298,
+              "slot": 28
+            },
+            {
+              "bias_l2": 0.22317566114694154,
+              "matrix_frobenius": 0.616461118402863,
+              "slot": 29
+            },
+            {
+              "bias_l2": 0.1163127871479434,
+              "matrix_frobenius": 0.5194690931229463,
+              "slot": 30
+            },
+            {
+              "bias_l2": 0.14298016707845768,
+              "matrix_frobenius": 0.4795806667114714,
+              "slot": 31
+            },
+            {
+              "bias_l2": 0.23870859756856816,
+              "matrix_frobenius": 0.3535836878845303,
+              "slot": 32
+            },
+            {
+              "bias_l2": 0.0647835349092061,
+              "matrix_frobenius": 0.09889447685449206,
+              "slot": 33
+            },
+            {
+              "bias_l2": 0.1213608481709891,
+              "matrix_frobenius": 0.5271845060959933,
+              "slot": 34
+            },
+            {
+              "bias_l2": 0.11531423875050746,
+              "matrix_frobenius": 0.5064451367427039,
+              "slot": 35
+            },
+            {
+              "bias_l2": 0.4125820461540567,
+              "matrix_frobenius": 1.171641254094189,
+              "slot": 36
+            },
+            {
+              "bias_l2": 0.11729606175332395,
+              "matrix_frobenius": 0.363866047695492,
+              "slot": 37
+            },
+            {
+              "bias_l2": 0.21779182228743815,
+              "matrix_frobenius": 0.48468429096834803,
+              "slot": 38
+            },
+            {
+              "bias_l2": 0.15293359435616827,
+              "matrix_frobenius": 0.7120067162462002,
+              "slot": 39
+            },
+            {
+              "bias_l2": 0.05529452586657778,
+              "matrix_frobenius": 0.7128238744554212,
+              "slot": 40
+            },
+            {
+              "bias_l2": 0.07770601981372077,
+              "matrix_frobenius": 0.7203101773086549,
+              "slot": 43
+            },
+            {
+              "bias_l2": 0.4261400732419278,
+              "matrix_frobenius": 1.1518938708052362,
+              "slot": 44
+            },
+            {
+              "bias_l2": 0.016722355875326615,
+              "matrix_frobenius": 0.31769615582952576,
+              "slot": 45
+            },
+            {
+              "bias_l2": 0.18344473527857424,
+              "matrix_frobenius": 0.6858730721566931,
+              "slot": 46
+            },
+            {
+              "bias_l2": 0.16246353990089288,
+              "matrix_frobenius": 0.5911399844633243,
+              "slot": 47
+            },
+            {
+              "bias_l2": 0.16192944995041403,
+              "matrix_frobenius": 0.6281830697546215,
+              "slot": 48
+            },
+            {
+              "bias_l2": 0.05387407994175199,
+              "matrix_frobenius": 0.11019040824937333,
+              "slot": 49
+            }
+          ]
+        },
+        "arms": {
+          "B0": {
+            "assigned": 50,
+            "exposed": 50,
+            "hits": 26,
+            "max_peak_allocated_bytes": 175979520,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 1.597624004818499,
+            "median_observer_and_fit_s": 0.0
+          },
+          "PAG-MPC-ActionTTA": {
+            "assigned": 50,
+            "exposed": 50,
+            "hits": 50,
+            "max_peak_allocated_bytes": 164605952,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 2.387011343613267,
+            "median_observer_and_fit_s": 1.178979050833732
+          },
+          "PAG-MPC-Static": {
+            "assigned": 50,
+            "exposed": 50,
+            "hits": 46,
+            "max_peak_allocated_bytes": 164359168,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 1.4963697320781648,
+            "median_observer_and_fit_s": 0.0
+          }
+        },
+        "paired": {
+          "PAG-MPC-ActionTTA vs B0": {
+            "assigned": 50,
+            "ci95_pp": [
+              23.462954549685833,
+              64.45309513679875
+            ],
+            "delta_pp": 48.0,
+            "loss": 0,
+            "loss_slots": [],
+            "mcnemar_raw_p": 1.1920928955078125e-07,
+            "win": 24,
+            "win_slots": [
+              1,
+              2,
+              5,
+              6,
+              7,
+              9,
+              10,
+              12,
+              13,
+              15,
+              17,
+              18,
+              19,
+              24,
+              25,
+              30,
+              35,
+              36,
+              38,
+              39,
+              40,
+              45,
+              46,
+              47
+            ]
+          },
+          "PAG-MPC-ActionTTA vs PAG-MPC-Static": {
+            "assigned": 50,
+            "ci95_pp": [
+              -6.59208829894391,
+              20.964730442242484
+            ],
+            "delta_pp": 8.0,
+            "loss": 0,
+            "loss_slots": [],
+            "mcnemar_raw_p": 0.125,
+            "win": 4,
+            "win_slots": [
+              6,
+              13,
+              38,
+              45
+            ]
+          }
+        }
+      },
+      "Unseen_Visual_Plus_Dyn": {
+        "affine": {
+          "bias_l2": 0.13230265137891484,
+          "matrix_frobenius": 0.5615881631985831,
+          "n": 46,
+          "per_root": [
+            {
+              "bias_l2": 0.15907420065168149,
+              "matrix_frobenius": 0.7590726325188702,
+              "slot": 0
+            },
+            {
+              "bias_l2": 0.033216411937020136,
+              "matrix_frobenius": 0.0639148545037217,
+              "slot": 1
+            },
+            {
+              "bias_l2": 0.07472222989811035,
+              "matrix_frobenius": 0.13373949634238055,
+              "slot": 2
+            },
+            {
+              "bias_l2": 0.13227101303589922,
+              "matrix_frobenius": 0.41396279867790364,
+              "slot": 3
+            },
+            {
+              "bias_l2": 0.30253454312315925,
+              "matrix_frobenius": 1.352791435304067,
+              "slot": 4
+            },
+            {
+              "bias_l2": 0.0361755148735794,
+              "matrix_frobenius": 0.6513939370337332,
+              "slot": 5
+            },
+            {
+              "bias_l2": 0.03181639065487964,
+              "matrix_frobenius": 0.11244570263031146,
+              "slot": 6
+            },
+            {
+              "bias_l2": 0.03735195358219053,
+              "matrix_frobenius": 0.13547765329344538,
+              "slot": 7
+            },
+            {
+              "bias_l2": 0.2669271027440796,
+              "matrix_frobenius": 0.751578857795497,
+              "slot": 8
+            },
+            {
+              "bias_l2": 0.019155483458943152,
+              "matrix_frobenius": 0.5848594535881874,
+              "slot": 9
+            },
+            {
+              "bias_l2": 0.021099395360834,
+              "matrix_frobenius": 0.06460169062979641,
+              "slot": 10
+            },
+            {
+              "bias_l2": 0.028155435067113842,
+              "matrix_frobenius": 0.20474954719557262,
+              "slot": 12
+            },
+            {
+              "bias_l2": 0.10213148287103202,
+              "matrix_frobenius": 0.5383168728089789,
+              "slot": 13
+            },
+            {
+              "bias_l2": 0.3603665081897788,
+              "matrix_frobenius": 0.7575469717051448,
+              "slot": 14
+            },
+            {
+              "bias_l2": 0.08466777300927379,
+              "matrix_frobenius": 0.696453906892547,
+              "slot": 15
+            },
+            {
+              "bias_l2": 0.22047453402719347,
+              "matrix_frobenius": 0.7726503972477519,
+              "slot": 16
+            },
+            {
+              "bias_l2": 0.04108579173098451,
+              "matrix_frobenius": 0.28941866292270096,
+              "slot": 17
+            },
+            {
+              "bias_l2": 0.06433142954775846,
+              "matrix_frobenius": 0.18230295060396193,
+              "slot": 18
+            },
+            {
+              "bias_l2": 0.03198673034236079,
+              "matrix_frobenius": 0.11078190951201203,
+              "slot": 19
+            },
+            {
+              "bias_l2": 0.299191642221377,
+              "matrix_frobenius": 0.38477878957969247,
+              "slot": 20
+            },
+            {
+              "bias_l2": 0.08708028272434251,
+              "matrix_frobenius": 0.8035751835922718,
+              "slot": 22
+            },
+            {
+              "bias_l2": 0.33319501423279096,
+              "matrix_frobenius": 1.1711384301526286,
+              "slot": 23
+            },
+            {
+              "bias_l2": 0.36426630838649193,
+              "matrix_frobenius": 0.8712798332258389,
+              "slot": 24
+            },
+            {
+              "bias_l2": 0.1505367260886521,
+              "matrix_frobenius": 0.7751172264518641,
+              "slot": 25
+            },
+            {
+              "bias_l2": 0.18909633359444086,
+              "matrix_frobenius": 0.45733752371021624,
+              "slot": 26
+            },
+            {
+              "bias_l2": 0.033664027492554045,
+              "matrix_frobenius": 0.3446354284274399,
+              "slot": 27
+            },
+            {
+              "bias_l2": 0.14759246871568665,
+              "matrix_frobenius": 0.720411251680625,
+              "slot": 28
+            },
+            {
+              "bias_l2": 0.22559359888845099,
+              "matrix_frobenius": 0.5879425877566278,
+              "slot": 29
+            },
+            {
+              "bias_l2": 0.03770262243342941,
+              "matrix_frobenius": 0.3422292437978032,
+              "slot": 30
+            },
+            {
+              "bias_l2": 0.165240484025514,
+              "matrix_frobenius": 0.40972942013091873,
+              "slot": 31
+            },
+            {
+              "bias_l2": 0.3278057695193496,
+              "matrix_frobenius": 0.41974823049739246,
+              "slot": 32
+            },
+            {
+              "bias_l2": 0.03501845737692618,
+              "matrix_frobenius": 0.28640286833175466,
+              "slot": 33
+            },
+            {
+              "bias_l2": 0.16005419857283576,
+              "matrix_frobenius": 0.393933991729252,
+              "slot": 34
+            },
+            {
+              "bias_l2": 0.051997169865101764,
+              "matrix_frobenius": 0.20798661987911576,
+              "slot": 35
+            },
+            {
+              "bias_l2": 0.2852817995072744,
+              "matrix_frobenius": 1.1200681555684895,
+              "slot": 36
+            },
+            {
+              "bias_l2": 0.09093948491117572,
+              "matrix_frobenius": 0.34192232383409304,
+              "slot": 37
+            },
+            {
+              "bias_l2": 0.38855799557140985,
+              "matrix_frobenius": 0.7264535082691179,
+              "slot": 38
+            },
+            {
+              "bias_l2": 0.13233428972193045,
+              "matrix_frobenius": 0.7148662849540797,
+              "slot": 39
+            },
+            {
+              "bias_l2": 0.07847175966397348,
+              "matrix_frobenius": 0.5851931894834492,
+              "slot": 40
+            },
+            {
+              "bias_l2": 0.2003932133910122,
+              "matrix_frobenius": 0.7982600212426281,
+              "slot": 43
+            },
+            {
+              "bias_l2": 0.4381519161599094,
+              "matrix_frobenius": 1.1372752975052882,
+              "slot": 44
+            },
+            {
+              "bias_l2": 0.05044284947245543,
+              "matrix_frobenius": 0.20131228652178446,
+              "slot": 45
+            },
+            {
+              "bias_l2": 0.17697764491305598,
+              "matrix_frobenius": 0.5126247369684105,
+              "slot": 46
+            },
+            {
+              "bias_l2": 0.27788430259371455,
+              "matrix_frobenius": 0.7289351932495604,
+              "slot": 47
+            },
+            {
+              "bias_l2": 0.15148481384831378,
+              "matrix_frobenius": 0.7325583648425563,
+              "slot": 48
+            },
+            {
+              "bias_l2": 0.1000493562850608,
+              "matrix_frobenius": 0.6562977504536988,
+              "slot": 49
+            }
+          ]
+        },
+        "arms": {
+          "B0": {
+            "assigned": 50,
+            "exposed": 50,
+            "hits": 27,
+            "max_peak_allocated_bytes": 175991808,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 1.598085654899478,
+            "median_observer_and_fit_s": 0.0
+          },
+          "PAG-MPC-ActionTTA": {
+            "assigned": 50,
+            "exposed": 50,
+            "hits": 49,
+            "max_peak_allocated_bytes": 164615168,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 2.2027036673389375,
+            "median_observer_and_fit_s": 0.9968443103134632
+          },
+          "PAG-MPC-Static": {
+            "assigned": 50,
+            "exposed": 50,
+            "hits": 46,
+            "max_peak_allocated_bytes": 164371456,
+            "max_peak_reserved_bytes": 197132288,
+            "median_latency_s": 1.4735581502318382,
+            "median_observer_and_fit_s": 0.0
+          }
+        },
+        "paired": {
+          "PAG-MPC-ActionTTA vs B0": {
+            "assigned": 50,
+            "ci95_pp": [
+              19.86597586295482,
+              60.66454101550989
+            ],
+            "delta_pp": 44.0,
+            "loss": 0,
+            "loss_slots": [],
+            "mcnemar_raw_p": 4.76837158203125e-07,
+            "win": 22,
+            "win_slots": [
+              1,
+              2,
+              5,
+              6,
+              7,
+              9,
+              10,
+              12,
+              15,
+              17,
+              18,
+              19,
+              24,
+              25,
+              30,
+              35,
+              38,
+              39,
+              40,
+              45,
+              46,
+              47
+            ]
+          },
+          "PAG-MPC-ActionTTA vs PAG-MPC-Static": {
+            "assigned": 50,
+            "ci95_pp": [
+              -10.297388772681714,
+              20.939576042078645
+            ],
+            "delta_pp": 6.0,
+            "loss": 1,
+            "loss_slots": [
+              36
+            ],
+            "mcnemar_raw_p": 0.375,
+            "win": 4,
+            "win_slots": [
+              13,
+              17,
+              33,
+              45
+            ]
+          }
+        }
+      }
+    }
+  },
+  "offline_optimizer_updates": 0,
+  "protocol_sha256": "f8909cf0155de89135d28773c10593a51cc2f7da761e654ce744ca113665525d",
+  "status": "complete"
+}

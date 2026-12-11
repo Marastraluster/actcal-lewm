@@ -1,0 +1,131 @@
+{
+  "protocol": "TwoRoom-Reacher-ActionTTA-v1",
+  "version": 1,
+  "scope": "Paper #2 augmentation; no writes to either manuscript or previous experimental artifacts",
+  "expected_rollouts": 1200,
+  "offline_optimizer_updates": 0,
+  "device": "one NVIDIA RTX 4090",
+  "cpu_model_source_snapshot": {
+    "path": "pusht_actiontta_confirm64_expert25/run1",
+    "encoder_upstream.py": "ccc2ac2880880f85ea71a5baa2152ba97e3f6dc5cb546d27570795aa6020d3d2",
+    "module_upstream.py": "3a6209baf30c11f77a5f6637282a1821fc62cea827438a97b23933caab51d8c7"
+  },
+  "historical_snapshot": {
+    "path": "unified_pag_mpc_tworoom_reacher_v1/run4",
+    "results_manifest_sha256": "94812e5156082cc090ccf5168d9300e21ec5aab7e4aa603a2344f4dec55c3cae",
+    "input_manifest_sha256": "023ccbc7b39f7e52d9b5025306187bbc5e0221a5b52ea25f43f324109991007d",
+    "pag_mpc_sha256": "ee82ddc22446453e6048b5b049651254e9fadd07e7972a6ceb322cab96143826",
+    "graph_gate_sha256": "f769343a90c0e10fb168edd147b64534c7ba8df45aecd172ff00ad158b8c6f94"
+  },
+  "domains": {
+    "TwoRoom": {
+      "roster": "TwoRoom_queues.json",
+      "roster_sha256": "d61d43a719f3ffabfce7f30bcc8359ed4ec154e5d491fb7b97dc90806352123d",
+      "assigned": 50,
+      "official_checkpoint": "checkpoints/tworoom/lewm/weights.pt",
+      "official_checkpoint_sha256": "566f223624ea4bfb39dbfe6ae731198dd6ea73b7b8919fed6b1ecafca810f7dd",
+      "official_checkpoint_repo": "quentinll/lewm-tworooms",
+      "official_checkpoint_revision": "77adaae0bc31deab21c93740d1f8bb947cd0bdec",
+      "official_config_sha256": "2564086e961e7b5c7c04dffc451091115b389a590645ff19653c64fd0bc16e09",
+      "dataset": "datasets/tworoom.h5",
+      "dataset_sha256": "129a36aa93ea0de488d2bcc876e396de9e3907bf66c6aae6394e542ef6a6d623",
+      "patch_prior": "TwoRoom_Patch_Prior.pt",
+      "patch_prior_sha256": "e9671ab5b39bfef0beec1daed62966b29431eea62db708348d0256abdc30a9f5",
+      "graph_source": "latent_graph_value_gate_v1/TwoRoom_graph.npz",
+      "graph_sha256": "87dbdd605a99ad0da74c10a81d61a2edc5e931f7f965fc7e78f8c8885c8bdea6",
+      "graph_active": true,
+      "archived_b0": "tworoom_transfer_run_v4/report_reconciled.json",
+      "archived_b0_sha256": "4a961d9d8eea5c949a879248f3675fd1c758d97fcb49e7722d6c04d8230ca316",
+      "archived_clean_hits": {"B0": 39, "PAG-MPC-Static": 49}
+    },
+    "Reacher": {
+      "roster": "Reacher_queues.json",
+      "roster_sha256": "c1050ed1c5b75ba0680b90175d7ba2bd29eb48bee4afd9af8c06e8a10fa63728",
+      "assigned": 50,
+      "official_checkpoint": "checkpoints/reacher/lewm/weights.pt",
+      "official_checkpoint_sha256": "eb70b1fd5409f8f81875d62f5ee5a20dd220a3128a477de66b5760f475f0f469",
+      "official_checkpoint_repo": "quentinll/lewm-reacher",
+      "official_checkpoint_revision": "62adae4b71dc474ddf8f794c476ebfe737a743ca",
+      "official_config_sha256": "2564086e961e7b5c7c04dffc451091115b389a590645ff19653c64fd0bc16e09",
+      "dataset": "datasets/dmc/reacher_random.h5",
+      "dataset_sha256": "85a7dddfa1801302abcb175a80a23bb69c78291dd977ce40d69aedcb9123da06",
+      "dataset_bytes": 98905882624,
+      "patch_prior": "Reacher_Patch_Prior.pt",
+      "patch_prior_sha256": "0b2f20ad0b4a141880389afd98c50aba7dd26b5dcf1a3f367971b5af00711d49",
+      "graph_source": "unified_geo_align_3task_v2/Reacher_graph.npz",
+      "graph_sha256": "0cc1f39f641f6749b981711c53e095935475a1fbca093e15a1a6c7234d3123cd",
+      "graph_active": false,
+      "archived_b0": "reacher_transfer_run_v1/report.json",
+      "archived_b0_sha256": "9967b8e512c49bafc4496e9f4dcf8d8a85ab8dd4cd66b97f76b060c55f00e4a2",
+      "archived_clean_hits": {"B0": 34, "PAG-MPC-Static": 50}
+    }
+  },
+  "arms": ["B0", "PAG-MPC-Static", "PAG-MPC-ActionTTA"],
+  "planner_budget": {
+    "native_command_cap": 50,
+    "candidate_cap": 18000,
+    "commands_per_model_block": 5,
+    "horizon_model_blocks": 5,
+    "B0": {"replan_native": 25, "samples": 300, "rounds": 30, "elite": 30, "goal_cost": "official terminal"},
+    "PAG-MPC-Static": {"replan_native": 5, "samples": 180, "rounds": 10, "elite": 18, "goal_cost": "sealed min over five future CLS steps"},
+    "PAG-MPC-ActionTTA": {"replan_native": 5, "samples": 180, "rounds": 10, "elite": 18, "goal_cost": "sealed min over five future CLS steps"},
+    "budget_counts_candidate_scores_not_fits": true,
+    "extended_rollouts": false
+  },
+  "conditions": {
+    "Clean": {"physical": "identity/application passthrough", "visual": "identity"},
+    "Unseen_Gain_Drift": {"matrix_gain": 0.55, "bias_l2": 0.08, "bias_direction": "root-hash first 53 bits to uniform azimuth"},
+    "Unseen_Visual_Plus_Dyn": {"physical": "exact same map as Unseen_Gain_Drift per root", "brightness": 1.15, "target_rgb": "unchanged"},
+    "Unseen_Action_Rotation_45deg": {"matrix_gain": 0.75, "angle_deg": 45, "sign": "least significant bit of root-hash byte 8", "bias_l2": 0}
+  },
+  "intervention": {
+    "onset_native_command_index_zero_based": 5,
+    "onset_observation": "first RGB observation after an affected command",
+    "root_hash_domain": "TwoRoom-Reacher-ActionTTA-v1 NUL domain NUL official episode ID string",
+    "shifted_execution_saturation": [-1, 1],
+    "clean_execution": "unchanged copy of issued native command; no extra clipping"
+  },
+  "adaptation": {
+    "parameters": 6,
+    "matrix_shape": [2, 2],
+    "bias_shape": [2],
+    "initialization": "positive float32 zeros; bypass map in scoring before first fit",
+    "model_input": "transform raw coordinates then renormalize the scoring copy; never replace the issued command",
+    "observer": "official frozen LeWM CLS encoder, projector, action_encoder, predict; native five-command windows",
+    "observer_rgb": "same goal-aligned RGB preprocessing as the sealed PAG planner; fixed goal image is not altered",
+    "past_commands": "actual nominal commands issued by this running policy, including any outside [-1,1]; no applied commands",
+    "loss": "CLS MSE plus mean one-minus-cosine plus 0.01 times squared residual norms",
+    "new_windows_per_fit": 1,
+    "eligible_history_min": 2,
+    "eligible_history_max": 6,
+    "optimizer": "Adam",
+    "optimizer_steps_per_fit": 25,
+    "learning_rate": 0.05,
+    "caps": {"matrix_frobenius": 0.8, "bias_l2": 0.5},
+    "single_window_q99": {"TwoRoom": false, "Reacher": false, "reason": "no frozen calibration for these exact CLS observers and preprocessing; no threshold tuned on evaluation roots"},
+    "reset": "end of every episode including exceptional exit, exact positive zero bytes, clear history"
+  },
+  "information_boundary": {
+    "allowed": ["current RGB", "fixed goal RGB", "nominal commands previously issued in this episode", "frozen model and sealed planning assets", "deterministic controller seeds"],
+    "excluded": ["applied actions", "simulator states", "future dataset actions", "perturbation label, parameters or onset", "native success signal as a planning feature"],
+    "initial_history": "no issued action at reset; replace archive Reacher initial HDF5 action placeholder with deterministic zero before policy entry. Exact scoring parity with the historical placeholder is a mandatory CPU gate, not assumed from source."
+  },
+  "analysis": {
+    "pairing": "all assigned roots separately per domain and condition; count early success as assigned",
+    "contrasts": ["PAG-MPC-ActionTTA vs PAG-MPC-Static", "PAG-MPC-ActionTTA vs B0"],
+    "primary_comparator": "PAG-MPC-Static",
+    "mcnemar": "two-sided conditional exact binomial test; report raw p",
+    "interval": "post hoc pointwise 95% paired risk-difference projection from two equal-tailed 97.5% Clopper-Pearson intervals; not simultaneous",
+    "clean": "report paired difference/discordance; compare Control counts against archived counts; no non-inferiority claim",
+    "affine": "descriptive only, realized affine shifts with at least one fit on a completed fully post-onset window; Frobenius matrix and Euclidean bias errors against unclipped physical coefficients",
+    "timing": "synchronized per-rollout wall latency plus separately timed fitting; allocated and reserved device memory including resident tensor floor"
+  },
+  "launch_gates": [
+    "Verify all pinned artifacts with SHA-256 and reject substitutions.",
+    "Pass CPU component and official-checkpoint tests: frozen tensors, RGB-only interface, reset, score bypass bit parity, and initial history placeholder score parity.",
+    "Verify exact 50+50 ordered official-root identities and native success rules in the target environment.",
+    "Run Clean B0 and Static and require archived hit-count reproduction before the shifted arms; never use historical counts as new outcomes.",
+    "Run in a separate durable workspace on exactly one RTX 4090; stop and independently verify Stopped, including on failure.",
+    "Independently reconstruct all 1200 rows plus hashes and audit, and generate RESULTS.sha256 only for complete evidence."
+  ]
+}

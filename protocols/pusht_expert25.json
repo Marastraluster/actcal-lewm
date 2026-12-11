@@ -1,0 +1,69 @@
+{
+  "experiment": "Push-T ActionTTA confirm64_expert25",
+  "custody": {
+    "files": {
+      "custody/run6_admission.json": "a7bc41e03bc1262ec8fc66842f1f11a3ccef4e6104d4bbc5cf8ec3ff34bc039f",
+      "custody/prior_admission.json": "089bdd5f47fe06c152a88ec3ac657044d23afa9b6ab2189407b7c5f7183f3700",
+      "custody/patchdyn_v1_admission.json": "7512e387852d00cbfd1c3d60f84d6623cdc47915998ce72cfb0d935fba5350b4",
+      "custody/patchdyn_v2_admission.json": "ca82273dd135a4362f21037214a74d29e4cce47851b93b79ecb5b562bf7ad1ea",
+      "custody/procedural_exclusions.json": "05239d17603e4daed7c906b300e0430d0cbc7e58e2139af8a1d32ac0ba9f7615",
+      "custody/prior_protected.json": "04591b1736038eb80a9365983cad65f660521a8d664c491fc10d9800a2ee7a3b",
+      "custody/confirm64_v2_permanent_exclusions.json": "78d296fffb7c07add0892626ed0ded5023bc702ee752f3926a19a181b0e93499",
+      "custody/confirm64_v3_permanent_exclusions.json": "21207c9c9441e19096801c89991a188fe29954a30f079dafe191799d14c7754b",
+      "custody/prior_report.json": "d2c1fc86a4b4383e00fef41d7cd53b8dcf30843d1dcda924f4c464f4ac391467",
+      "custody/training_admission.json": "47af63f35bc6a6644bfad2612a35e2535a69194d1e13e5cdbb87ecd5c92d7ff4",
+      "custody/contact_gradient_replay_20261124.json": "e84e3ca99666a56974965a6c2b1edbc4833d4e32b0fca60a30846bbb0ee3a434",
+      "custody/run4_report.json": "d8e668c112f3577951d6d7d235f9898bb8fec261043a218bd40b3e28d473fda4",
+      "custody/run4_attempts.jsonl": "1e2b69d9c07972c644b224f5241ddc9b74e5ccdd04ea1011ec7eff53a3ad9150"
+    },
+    "scope": "Run6 all splits, contact96/final64 read-only exclusion identities, 41 sealed procedural cohorts, earlier Stage-1 admissions, and prior confirm64_v2/v3 identities permanently excluded. Do not read raw final64 goal images or evaluation outcomes. Run4 untrained scan records used solely for source-custody and RGB exclusions.",
+    "generator": "Pinned official pusht_expert_train.h5 state/pixels at i and i+25 from same episode, goal offset fixed at 25. Native reset/readback and canonical dataset yaw exactly as run6; goal RGB is the original dataset frame at i+25, never the procedural environment goal render. Independent episode ordering seeds 2026170001 (untouched) then 2026170002 (run4 fallback); cyclic position scan from a deterministic SeedSequence([2026170003, episode]) offset. Reset seed 2026169000+episode, controller seed 2026200000+episode. Admit at most one root per episode. Require canonical native angles and C>=2.0 before and after reset. All exclusions and rejections use only source and environment evidence; no planner outputs.",
+    "tier_policy": "First require genuinely never-scanned episodes. The original run4 train/interaction ledger enumerated all 18685 episodes, and its sealed code read a candidate expert state window for every otherwise eligible episode. The 507 not rolled in run4 still underwent static filtering (not untouched); the run6 scan-prefix check is descriptive only. Thus the strict tier is empty. Use only the authorized fallback: 3319 completed run4 scans, 0 updates, 2743 after removing the 576 adopted by run6. Reconstruct run4 window offsets using the pinned table and original RNG, and exclude starts or goals sharing either original endpoint as well as exact recorded RGB identities. Mark prior run4 exposure per root. Never describe the fallback as never observed.",
+    "near_pose": "All start/goal roles cross-checked at <=.05 px on each of four coordinates, <=.05 deg circular angle. Compare ID and all seed roles; compare archival RGB/state hashes where materialized."
+  },
+  "base": {
+    "seed": 41061, "step": 30000, "width": [96, 160], "q99": 0.01936385786160826,
+    "run6_manifest_sha256": "f9aa029cf85250923dc0056d6a19237f8b90c08f433980b7f0ad7c447c5133d5",
+    "run6_results_sha256": "baab30df090e4d1d09de6aecc398bc52f3cc36a74ad612d7021c517e2af1d06e",
+    "checkpoint_sha256": "495a0fa66429b1ef6b7c4104fe445a75fcb0d2de0fb4070fab652d9ab30bd556",
+    "qualification_sha256": "05b7591b8ddd198b9e4fa0e779a04a55bb5a347f31e34c3902812ef537cf1b37",
+    "training_cache_manifest_sha256": "22c35705d552aac8a588bcee916fa253c325dbd7133985c15e44d9c8ef331bbd",
+    "official_sha256": "48938400ae3464c9680731287f583a9cb516f55a8ec64ea13a91be47fb15b607",
+    "official_config_sha256": "2564086e961e7b5c7c04dffc451091115b389a590645ff19653c64fd0bc16e09",
+    "patch_prior_sha256": "5f1dfbf59ac97ce531e5cf2637dedf1af588f6c4fd3001409c6654c33918873f",
+    "offline_updates": 0
+  },
+  "implementation_reference": {
+    "step2c_manifest_sha256": "b5ddadcea4d281846d0eaa725e6ce9e44d473c66ea189e63a54b4f4cd30ce9cf",
+    "step2c_results_sha256": "36900f407f5d438992fc351acf9bb01dbefb5d18b773d4ae0ba26702f0177c36",
+    "patch_guard_calibration_sha256": "436809769f3dfbe3709f3d8546e5488239f056060ce58729457d2fce38a9b4e1",
+    "v2_partial_sha256": "06e9a3930b4fb841dee205fdc4f5d982aa7e552d69359bb9c741799c9c7df7a2",
+    "v2_preflight_sha256": "bb3f556e09522c083aa0d083a65b792141ba80882f84e333f17504cb081b71de",
+    "v2_cls_calibration_sha256": "7ab7cf6bb85ee1863f5594f6ec257e2e49a55c29af23f9a65331a98c1d966a6e",
+    "v2_cls_q99": 0.03290403127670287,
+    "v3_manifest_sha256": "c262565576041b5674633d3c1eb942e36017c2d247908af461d712cc22bfc1b3",
+    "v3_results_sha256": "81fefb77e2e0e6f270326d557787d582bb9b055a0a9f49ade4196a798077f1cf",
+    "v3_preflight_sha256": "99732c04d8607d648c84944ff21a22744e30547c56b6a419a4220018677d77f9",
+    "official_eval_config_sha256": "a98551ac20a7fdf336a9c2178bb96e26e769995dc5266b09cc82e2246377c7a8",
+    "run4_manifest_sha256": "e7352be56738ac13d5445d2099484dbcb459d805ccaad0783740dbdfde3007b6",
+    "run4_scan_source_sha256": "30a2267941209f4a594cf3e2f46c5ef9dca605ff0cb5fb74f957024a511dfd3e",
+    "run4_partial_sha256": "33d15851b8bdc251b9f38b9cfd6025b6f478b3e1d903ce1c24384d051121c428"
+  },
+  "arms": ["B0", "B0-CLS-AlwaysActionTTA", "B0-HierPatchObserver-AlwaysActionTTA"],
+  "conditions": ["Clean", "Unseen_Impulse", "Unseen_Actuator_Gain_Drift", "Unseen_Visual_Plus_Dyn", "Unseen_Action_Rotation_45deg"],
+  "allocation": {"roots": 64, "goal_offset": 25, "episodes": 960, "native_step_cap": 50, "cadence": 5, "candidate_cap": 18000, "candidates_per_boundary": 1800, "hit": "First native done iff c<1; same 20 px / 20 degree circular endpoint. On the canonical domain use min(|d|,2π−|d|), avoiding added modulo rounding at the threshold. Assert canonical observation and agreement at every native step.", "inclusion": "all assignments including early hits and geometry/terminal rejects"},
+  "physics": "Step2c onset, direction, collision rejection, impulse (28px), gain (.65), bias (.08 direction) and brightness (1.15 observation only). Rotation replaces +30deg by direction x-sign ±45deg and .75 XY gain.",
+  "methods": {
+    "planning": "Frozen official P1 for all arms; affine adapter changes only the model-cost argument. Unchanged execution of proposed issued actions, subject to experimenter perturbation only.",
+    "fit": "Same Step2c loss (latent MSE + cosine + .01 squared parameter norm); update six FP32 parameters with Adam 25 steps, lr=.05, recent 2–6 complete RGB/issued windows. Fit after two valid windows since previous update or shock. dW Frobenius cap .8, db L2 cap .5. Exact identity bypass before fit and exact per-episode zero reset.",
+    "cls_guard": "Pure CLS one-block cosine residual, strict > q99 (linear) over the exact byte-pinned v2 forward-only calibration: 40960 one-block scores from 8192 sealed run6 training Clean windows. Independently recompute q99 and verify train/cache membership. No HierPatch observer or patch guard on this arm.",
+    "patch_guard": "Exact Step2c training Clean q99 and FP16 patch score. In both arms clear observation history at shock, never pass privileged state, applied commands, scenario, or results into TTA."
+  },
+  "statistics": {
+    "primary": "Four two-sided exact McNemar tests, Holm-Bonferroni at .05: CLS vs B0 and HierPatchObserver vs B0, on gain and visual+gain only. Positive wins-losses required for superiority.",
+    "all_pairs": "All 15 condition-by-arm-pair tests, raw and separate Holm family. Exploratory outside primary.",
+    "clean": "Report net change, paired losses, raw and all-family Holm p, and exact hit parity; nonsignificance is not proof of non-inferiority or equivalence.",
+    "exposure": "All assignments primary. Descriptive physically exposed hit rates and paired recovery conditional on exposure for both arms and B0.",
+    "resource_scope": "Wall with hashing, synchronized closed-loop wall excluding tensor hashes, observer time including inference/fits, peak PyTorch allocated/reserved incl resident models."
+  }
+}
