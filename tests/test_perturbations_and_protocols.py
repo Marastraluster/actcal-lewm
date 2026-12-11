@@ -60,3 +60,11 @@ class TestPerturbationsAndProtocols(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestInBallResidualBounds(unittest.TestCase):
+    def test_2d_45deg_exceeds_0p8_cap_while_25deg_in_ball(self) -> None:
+        m45, _ = make_domain_shift_matrix("pusht", "rotation", rot_sign=1)
+        self.assertGreater(float(np.linalg.norm(m45 - np.eye(2))), 1.0)
+        th = math.radians(25.0)
+        r25 = 0.85 * np.array([[math.cos(th), -math.sin(th)], [math.sin(th), math.cos(th)]])
+        self.assertLess(float(np.linalg.norm(r25 - np.eye(2))), 0.65)

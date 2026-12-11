@@ -1,4 +1,9 @@
-"""CPU unit and end-to-end synthetic calibration tests for ActCal-LeWM."""
+"""CPU unit and deterministic synthetic calibration tests for ActCal.
+
+Production optimizer modules (`interface.py`, `calibration.py`) are tested unmodified.
+Synthetic recovery is verified on held-out transitions and parameter error vs. phi=0
+rather than assuming monotonic raw data-loss decrease across warm-started regularized fits.
+"""
 
 import unittest
 import numpy as np
@@ -38,7 +43,6 @@ class ToyFrozenObserver(nn.Module if HAS_TORCH else object):
         self.eval()
 
     def predict(self, z_prev: torch.Tensor, raw_window: torch.Tensor) -> torch.Tensor:
-        # raw_window: [B, 5, d]
         return z_prev + self.proj(raw_window.mean(dim=1))
 
     def get_cost(self, info, action_candidates: torch.Tensor) -> torch.Tensor:
@@ -66,8 +70,9 @@ class TestActCalLeWM(unittest.TestCase):
             self.assertGreaterEqual(float(y.min()), -1.0)
             snap = iface.reset()
             self.assertFalse(snap["active"])
-            self.assertEqual(float(iface.dw.abs().sum()), 0.0)
-            self.assertEqual(float(iface.db.abs().sum()), 0.0)
+            for p in (iface.dw, iface.db):
+                raw = p.detach().cpu().contiguous().reshape(-1).view(torch.uint8).numpy().tobytes()
+                self.assertEqual(raw, b"\x00" * (4 * p.numel()))
 
     def test_scoring_only_preserves_nominal_commands_and_restores_method(self) -> None:
         model = ToyFrozenObserver(feat_dim=8, act_dim=2)
@@ -77,7 +82,7 @@ class TestActCalLeWM(unittest.TestCase):
             iface.db.copy_(torch.tensor([0.05, -0.05]))
         iface.active = True
 
-        cands = torch.randn(10, 10)  # 5 primitive 2D actions flattened
+        cands = torch.randn(10, 10)
         cands_copy = cands.clone()
         base_cost = model.get_cost(None, cands)
         with scoring_only(model, iface):
@@ -86,27 +91,43 @@ class TestActCalLeWM(unittest.TestCase):
         self.assertFalse(torch.allclose(base_cost, cal_cost))
         self.assertTrue(torch.allclose(model.get_cost(None, cands), base_cost))
 
-    def test_synthetic_gain_drift_recovery_and_frozen_hash_immutability(self) -> None:
-        torch.manual_seed(42)
-        obs = ToyFrozenObserver(feat_dim=16, act_dim=2)
+    def test_synthetic_gain_drift_heldout_recovery_frozen_hash_and_reset(self) -> None:
+        # Well-conditioned deterministic frozen observer: orthonormal action columns
+        obs = ToyFrozenObserver(feat_dim=8, act_dim=2)
+        with torch.no_grad():
+            obs.proj.weight.zero_()
+            obs.proj.weight[:4, 0] = 0.5   # ||col 0||_2 = 1.0
+            obs.proj.weight[4:, 1] = 0.5   # ||col 1||_2 = 1.0
         before_hashes = tensor_hashes(obs)
+
         iface = ActionInterfaceResidual(dim=2)
         cfg = CalibrationConfig(adam_steps=25, lr=0.05, reg_weight=0.01, min_windows=2, max_windows=6)
         cal = OnlineInterfaceCalibrator(
             obs, iface, obs.predict, config=cfg, actions_are_normalized=False
         )
 
-        # Ground-truth persistent gain+bias shift in environment (0.65*I + bias norm 0.08)
+        # Ground-truth persistent gain+bias shift (0.65*I + bias norm 0.08)
         m_true, b_true = make_domain_shift_matrix("pusht", "gain", angle_rad=0.4)
+        dw_true = m_true - np.eye(2)
         spec = PerturbationSpec("gain", onset_step=0, matrix=m_true, bias=b_true)
 
-        z = torch.randn(1, 16)
+        # Deterministic, well-excited 5-step command blocks spanning both axes + opposite signs
+        train_blocks = [
+            [ 0.70,  0.10],
+            [-0.10,  0.70],
+            [-0.70,  0.15],
+            [ 0.15, -0.70],
+            [ 0.55, -0.55],
+            [-0.55, -0.55],
+        ]
+
+        z = torch.zeros(1, 8, dtype=torch.float32)
         ev0 = cal.observe(z, None)
         self.assertFalse(ev0["updated"])
 
         last_ev = None
-        for _ in range(5):
-            u_nom = torch.empty(1, 5, 2).uniform_(-0.7, 0.7)
+        for blk in train_blocks:
+            u_nom = torch.tensor(blk, dtype=torch.float32).view(1, 1, 2).repeat(1, 5, 1)
             u_eff = torch.as_tensor(
                 np.stack([apply_action_shift(u_nom[0, k].numpy(), k, spec) for k in range(5)]),
                 dtype=torch.float32,
@@ -116,18 +137,51 @@ class TestActCalLeWM(unittest.TestCase):
             last_ev = cal.observe(z, u_nom)
 
         assert last_ev is not None and last_ev["updated"]
-        self.assertLess(last_ev["fit"]["loss_after"], last_ev["fit"]["loss_before"])
+        self.assertTrue(iface.active)
+
+        # Independent held-out transitions (not seen during online fitting)
+        heldout_blocks = [
+            [ 0.60,  0.40],
+            [-0.60,  0.40],
+            [ 0.40, -0.60],
+            [-0.40, -0.60],
+            [ 0.80,  0.00],
+            [ 0.00,  0.80],
+        ]
+        z_eval = torch.zeros(len(heldout_blocks), 8, dtype=torch.float32)
+        u_eval = torch.tensor(heldout_blocks, dtype=torch.float32).view(-1, 1, 2).repeat(1, 5, 1)
+        u_eval_eff = torch.stack([
+            torch.as_tensor(
+                np.stack([apply_action_shift(u_eval[i, k].numpy(), k, spec) for k in range(5)]),
+                dtype=torch.float32,
+            )
+            for i in range(len(heldout_blocks))
+        ])
+        with torch.no_grad():
+            z_true_next = obs.predict(z_eval, u_eval_eff)
+            z_pred_uncal = obs.predict(z_eval, u_eval)
+            z_pred_cal = obs.predict(z_eval, iface(u_eval))
+            mse_uncal = float((z_pred_uncal - z_true_next).square().mean())
+            mse_cal = float((z_pred_cal - z_true_next).square().mean())
+
+        self.assertLess(mse_cal, 0.25 * mse_uncal)
+
+        # Parameter error strictly improves over uncalibrated phi = 0
+        dw_est = iface.dw.detach().numpy()
+        db_est = iface.db.detach().numpy()
+        self.assertLess(np.linalg.norm(dw_est - dw_true), 0.5 * np.linalg.norm(dw_true))
+        self.assertLess(np.linalg.norm(db_est - b_true), 0.5 * np.linalg.norm(b_true))
+
         # Frozen observer SHA-256 hashes must match byte-for-byte
         self.assertEqual(before_hashes, tensor_hashes(obs))
         require_frozen(obs)
 
-        # Residual recovers negative gain contraction on diagonal
-        dw_est = iface.dw.detach().numpy()
-        self.assertLess(dw_est[0, 0], -0.15)
-        self.assertLess(dw_est[1, 1], -0.15)
-
+        # Hard episode-end reset must zero all bytes exactly
         cal.reset()
         self.assertFalse(iface.active)
+        for p in (iface.dw, iface.db):
+            raw = p.detach().cpu().contiguous().reshape(-1).view(torch.uint8).numpy().tobytes()
+            self.assertEqual(raw, b"\x00" * (4 * p.numel()))
 
     def test_surprise_guard_flushes_impulse_and_pair_gate_blocks_clean(self) -> None:
         obs = ToyFrozenObserver(feat_dim=8, act_dim=2)
@@ -141,7 +195,6 @@ class TestActCalLeWM(unittest.TestCase):
         )
         z0 = torch.ones(1, 8)
         cal.observe(z0, None)
-        # Huge orthogonal jump triggers impulse flush
         z_imp = -torch.ones(1, 8)
         ev = cal.observe(z_imp, torch.zeros(1, 5, 2))
         self.assertTrue(ev["impulse_excluded"])
